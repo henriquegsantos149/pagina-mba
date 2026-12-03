@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-dark: #0d1512;
+  --color-brand-light: #FAF7EF;
+  --color-brand-primary: #0FA60A;
+  --color-brand-secondary: #51A629;
+  --color-brand-accent: #9ABF4B;
+  --color-brand-gray: #585859;
+  
+  /* Escala compacta para textos, listas, botões, números e títulos. */
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1rem;
+  --text-xl: 1.125rem;
+  --text-2xl: 1.25rem;
+  --text-3xl: 1.5rem;
+  --text-4xl: 1.875rem;
+  --text-5xl: 2.5rem;
+  --text-6xl: 3rem;
+  --text-7xl: 3.5rem;
+
+  --font-primary: 'Outfit', sans-serif;
+  --font-secondary: 'Montserrat', sans-serif;
+  --font-impact: 'Bebas Neue', sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-brand-dark);
+    color: var(--color-brand-light);
+    font-family: var(--font-secondary);
+    overflow-x: hidden;
+    font-size: var(--text-base);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-primary);
+  }
+}
+
+@layer utilities {
+  .shape-leaf {
+    border-radius: 24px 0px 24px 0px;
+  }
+  .shape-leaf-inverse {
+    border-radius: 0px 24px 0px 24px;
+  }
+  
+  .bg-brand-gradient {
+    background: linear-gradient(90deg, var(--color-brand-primary), var(--color-brand-secondary), var(--color-brand-accent));
+  }
+  
+  .text-brand-gradient {
+    background: linear-gradient(90deg, var(--color-brand-primary), var(--color-brand-secondary), var(--color-brand-accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .carousel-container {
+    --slide-step: calc(100% + 24px);
+  }
+
+  @media (min-width: 640px) {
+    .carousel-container {
+      --slide-step: calc(50% + 12px);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .carousel-container {
+      --slide-step: calc(33.333% + 8px);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .carousel-container {
+      --slide-step: calc(25% + 6px);
+    }
+  }
+}
+
+.bg-grid {
+  background-size: 60px 60px;
+  background-image: 
+    linear-gradient(to right, rgba(81, 166, 41, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(81, 166, 41, 0.08) 1px, transparent 1px);
+  position: absolute;
+  inset: 0;
+}
+
+
+
+
+
+
+/* A campanha mantém a estrutura do MBA e recebe acabamento de celebração. */
+.anniversary-hero {
+  background: radial-gradient(ellipse at 50% 12%, #34513a66, transparent 56%),
+    radial-gradient(ellipse at 10% 45%, #51a62917, transparent 42%), #0d1512;
+}
+.anniversary-hero::after {
+  content: '';
+  position: absolute;
+  inset: 20px;
+  border: 1px solid #51a62940;
+  border-radius: 160px 160px 24px 24px;
+  pointer-events: none;
+}
+.anniversary-confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.anniversary-confetti i {
+  position: absolute;
+  width: 5px;
+  height: 13px;
+  background: #e4bc68;
+  opacity: .45;
+}
+.anniversary-confetti i:nth-child(3n) {
+  border: 1px solid #f5d99b;
+  background: transparent;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.anniversary-confetti i:nth-child(3n + 1) {
+  background: #82ab8c;
+  width: 4px;
+  height: 9px;
+}
+/* Cor de destaque textual com contraste, independente do dourado decorativo. */
+:root {
+  --campaign-text-accent: #9DDA83;
+}
+section.bg-\[var\(--color-brand-light\)\] {
+  --campaign-text-accent: #183c2c;
+}
+.text-brand-gradient {
+  background: none;
+  color: var(--campaign-text-accent);
+  -webkit-text-fill-color: currentColor;
+}
+:where(button, a, input, select):focus-visible {
+  outline: 3px solid #51a629;
+  outline-offset: 4px;
+}
+@media (max-width: 640px) {
+    .anniversary-hero::after { inset: 10px; border-radius: 80px 80px 20px 20px; }
+  }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Escala de títulos mais compacta na campanha, do celular ao desktop. */
+.anniversary-hero h1 {
+  font-size: clamp(1.875rem, 5.2vw, 3.75rem);
+  line-height: 1.15;
+}
+main h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  line-height: 1.2;
+}
+
+/* Mantém campos legíveis e evita zoom automático ao preencher no celular. */
+input, select, textarea {
+  font-size: 1rem;
+}
+
+/* Paleta festiva inspirada nos balões da referência. */
+button.bg-brand-gradient {
+  background: linear-gradient(110deg, #b895ff 0%, #5bbdf7 20%, #20d8cc 40%, #ffe02a 60%, #ff9b35 80%, #ff72ba 100%);
+  border: 1px solid #ffffff66;
+  color: #10251b;
+  box-shadow: 0 6px 24px #9356f22b;
+}
+.anniversary-confetti {
+  z-index: 1;
+}
+.anniversary-confetti i,
+.anniversary-confetti i:nth-child(3n + 1),
+.anniversary-confetti i:nth-child(4n) {
+  background: currentColor;
+  opacity: .5;
+}
+.anniversary-confetti i:nth-child(3n) {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+.anniversary-confetti i:nth-child(5n) {
+  width: 18px;
+  height: 18px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.anniversary-popup {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(520px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  background: #0d2018;
+  color: #faf7ef;
+  border: 1px solid #86bc7966;
+  border-radius: 24px;
+  box-shadow: 0 24px 100px #0009;
+  font-family: var(--font-secondary);
+}
+.anniversary-popup::backdrop { background: #030b08c9; backdrop-filter: blur(5px); }
+.anniversary-popup-content { padding: 40px 32px 24px; position: relative; text-align: center; }
+.anniversary-popup-close {
+  position: absolute; top: 12px; right: 12px;
+  display: grid; place-items: center; width: 40px; height: 40px;
+  color: #faf7ef; border-radius: 50%; cursor: pointer;
+}
+.anniversary-popup-close:hover { background: #ffffff15; }
+.anniversary-popup h2 { font-weight: 700; font-size: clamp(24px, 5vw, 32px); line-height: 1.2; margin-bottom: 20px; }
+.anniversary-popup p { color: #e1e9e3; font-size: 15px; line-height: 1.7; margin-bottom: 16px; }
+.anniversary-popup-cta { width: 100%; padding: 15px 18px; border-radius: 14px; font-size: 15px; font-weight: 700; margin-top: 8px; cursor: pointer; }
+@media (max-width: 480px) { .anniversary-popup-content { padding: 48px 22px 20px; } }
+
+.entrance-confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  pointer-events: none;
+}
+.entrance-confetti i {
+  position: absolute;
+  bottom: -16px;
+  width: 8px;
+  height: 13px;
+  animation: confetti-arrival 4s linear both;
+}
+.entrance-confetti i:nth-child(2n) { width: 6px; height: 9px; }
+@keyframes confetti-arrival {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  5% { transform: translate3d(calc(var(--travel) * .18), calc(var(--height) * -.3), 0) rotate(60deg); opacity: 1; }
+  15% { transform: translate3d(calc(var(--travel) * .55), calc(var(--height) * -.72), 0) rotate(160deg); }
+  25% { transform: translate3d(calc(var(--travel) * .85), calc(var(--height) * -.95), 0) rotate(250deg); }
+  35% { transform: translate3d(var(--travel), calc(var(--height) * -1), 0) rotate(340deg); }
+  50% { transform: translate3d(calc(var(--travel) + var(--drift) * .25), calc(var(--height) * -.91), 0) rotate(430deg); }
+  65% { transform: translate3d(calc(var(--travel) + var(--drift) * .5), calc(var(--height) * -.7), 0) rotate(520deg); opacity: 1; }
+  80% { transform: translate3d(calc(var(--travel) + var(--drift) * .75), calc(var(--height) * -.4), 0) rotate(610deg); opacity: .95; }
+  100% { transform: translate3d(calc(var(--travel) + var(--drift)), 32px, 0) rotate(720deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .entrance-confetti { display: none; }
+}
