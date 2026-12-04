@@ -74,7 +74,7 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 0.4 }}
           className="text-lg md:text-xl text-[var(--color-brand-light)]/70 mb-10 max-w-3xl leading-relaxed font-secondary"
         >
-          Pós-Graduação que desenvolve habilidades práticas, técnicas e gerenciais em tecnologias inovadoras na área ambiental, com uma abordagem abrangente e atualizada sobre gestão, análise e visualização de dados.
+          Celebramos 3 anos do MBA em Inteligência de Dados Ambientais com uma turma comemorativa. Uma Pós-Graduação que desenvolve habilidades práticas, técnicas e gerenciais em gestão, análise e visualização de dados na área ambiental.
         </motion.p>
 
         {/* CTA Button */}
