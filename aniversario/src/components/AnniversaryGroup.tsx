@@ -1,3 +1,4 @@
+import { anniversaryGroupUrl } from '../config/campaign';
 import groupArtwork from '../assets/grupo-aniversario-mba-sem-brilho.png';
 import { MessageCircle, VolumeX, CalendarDays, Clock3, Sparkles, ArrowRight } from 'lucide-react';
 
@@ -32,9 +33,9 @@ export default function AnniversaryGroup() {
               </li>
             ))}
           </ul>
-          <button type="button" className="bg-brand-gradient anniversary-group-button" aria-disabled="true">
+          <a href={anniversaryGroupUrl} className="bg-brand-gradient anniversary-group-button">
             Participar dos 3 anos do MBA <ArrowRight size={19} aria-hidden="true" />
-          </button>
+          </a>
         </div>
       </div>
     </section>

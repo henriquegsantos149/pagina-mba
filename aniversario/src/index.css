@@ -178,7 +178,7 @@ input, select, textarea {
 }
 
 /* Paleta festiva inspirada nos balões da referência. */
-button.bg-brand-gradient {
+button.bg-brand-gradient, a.bg-brand-gradient {
   background: linear-gradient(110deg, #b895ff 0%, #5bbdf7 20%, #20d8cc 40%, #ffe02a 60%, #ff9b35 80%, #ff72ba 100%);
   border: 1px solid #ffffff66;
   color: #10251b;
@@ -285,7 +285,7 @@ button.bg-brand-gradient {
 .anniversary-group-details li { display: flex; gap: 14px; align-items: flex-start; }
 .anniversary-group-details li svg { flex-shrink: 0; color: #a7d993; margin-top: 3px; }
 .anniversary-group-details li p { color: #e1e9e3; font-size: 14px; line-height: 1.7; margin: 0; }
-.anniversary-group-button { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; padding: 15px 20px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: default; }
+.anniversary-group-button { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; padding: 15px 20px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; }
 @media (max-width: 767px) {
   .anniversary-group { padding: 32px 18px; }
   .anniversary-group-layout { grid-template-columns: 1fr; gap: 24px; }
@@ -304,3 +304,5 @@ p, li, label, blockquote {
 .anniversary-popup-cta {
   text-wrap: balance;
 }
+
+.anniversary-popup-cta { display: block; text-align: center; }

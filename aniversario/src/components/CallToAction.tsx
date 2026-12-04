@@ -1,3 +1,4 @@
+import { anniversaryGroupUrl } from '../config/campaign';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
@@ -33,17 +34,17 @@ export default function CallToAction() {
           </p>
           
           <div className="relative z-10 space-y-4 sm:space-y-0 sm:flex sm:justify-center sm:gap-6">
-            <button 
+            <a href={anniversaryGroupUrl} 
               
-              aria-label="Inscreva-se agora no MBA em Inteligência de Dados Ambientais"
+              aria-label="Entrar no grupo de aniversário do MBA"
               className="shape-leaf group relative inline-flex items-center justify-center gap-3 px-10 py-5 bg-brand-gradient text-[var(--color-brand-dark)] font-bold text-lg overflow-hidden transition-transform hover:scale-105 active:scale-95 w-full sm:w-auto shadow-[0_0_30px_rgba(111,176,58,0.4)] cursor-pointer"
             >
               <span className="relative z-10 flex items-center gap-2 uppercase tracking-wide font-primary">
-                Inscreva-se Agora
+                Entrar no grupo
                 <ArrowRight className="w-6 h-6 transition-transform group-hover:translate-x-1" />
               </span>
               <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out"></div>
-            </button>
+            </a>
             
             <a 
               href="https://api.whatsapp.com/send/?phone=5521982639824&text=Ol%C3%A1!%20Tenho%20interesse%20no%20MBA%20em%20Intelig%C3%AAncia%20de%20Dados%20Ambientais.&type=phone_number&app_absent=0" 

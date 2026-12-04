@@ -1,3 +1,4 @@
+import { anniversaryGroupUrl } from '../config/campaign';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
@@ -26,7 +27,7 @@ export default function StickyCTA() {
     <AnimatePresence>
       {isVisible && (
         <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3 pointer-events-none">
-          <motion.button
+          <motion.a href={anniversaryGroupUrl}
             
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
@@ -40,13 +41,13 @@ export default function StickyCTA() {
             <div className="relative z-10 flex items-center gap-2 md:gap-3">
               <MessageCircle className="w-5 h-5 md:w-6 md:h-6 animate-pulse" />
               <span className="font-primary font-extrabold uppercase tracking-wider text-base md:text-lg">
-                Matricule-se Agora
+                Entrar no grupo
               </span>
             </div>
 
             {/* Outer pulse effect */}
             <div className="absolute inset-0 rounded-full bg-brand-gradient opacity-20 animate-ping -z-10 scale-150"></div>
-          </motion.button>
+          </motion.a>
         </div>
       )}
     </AnimatePresence>

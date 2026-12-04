@@ -1,3 +1,4 @@
+import { anniversaryGroupUrl } from '../config/campaign';
 import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 
@@ -41,12 +42,7 @@ export default function AnniversaryPopup() {
           Esta ação celebra nossa trajetória de formação de profissionais para a transformação digital no setor ambiental.
         </p>
         <p>Você também pode fazer parte dessa história. Conheça o programa e descubra o que você vai aprender no MBA.</p>
-        <button className="bg-brand-gradient anniversary-popup-cta" onClick={() => {
-          close();
-          document.getElementById('curriculo')?.scrollIntoView({
-            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-          });
-        }}>Conhecer a ação de aniversário</button>
+        <a href={anniversaryGroupUrl} className="bg-brand-gradient anniversary-popup-cta">Entrar no grupo de aniversário</a>
       </div>
     </dialog>
   );

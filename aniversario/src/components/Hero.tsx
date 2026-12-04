@@ -1,3 +1,4 @@
+import { anniversaryGroupUrl } from '../config/campaign';
 import { motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 
@@ -83,14 +84,14 @@ export default function Hero() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.6 }}
         >
-          <button 
+          <a href={anniversaryGroupUrl} 
             
-            aria-label="Inscreva-se agora no MBA em Inteligência de Dados Ambientais" 
+            aria-label="Entrar no grupo de aniversário do MBA" 
             className="shape-leaf group relative inline-flex items-center justify-center gap-3 px-10 py-5 bg-brand-gradient text-[var(--color-brand-dark)] font-bold text-lg overflow-hidden transition-all hover:scale-105 active:scale-95 shadow-[0_0_20px_var(--color-brand-primary)]/30 hover:shadow-[0_0_30px_var(--color-brand-primary)]/50 cursor-pointer"
           >
-            <span className="relative z-10 transition-colors uppercase tracking-wider font-primary">Inscreva-se Agora</span>
+            <span className="relative z-10 transition-colors uppercase tracking-wider font-primary">Entrar no grupo</span>
             <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out"></div>
-          </button>
+          </a>
         </motion.div>
 
         {/* Scroll Indicator */}
