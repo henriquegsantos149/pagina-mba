@@ -1,4 +1,5 @@
 import AnniversaryPopup from './components/AnniversaryPopup'
+import AnniversaryGroup from './components/AnniversaryGroup'
 import EntranceConfetti from './components/EntranceConfetti'
 import Header from './components/Header'
 import Hero from './components/Hero'
@@ -22,6 +23,7 @@ function App() {
       <AnniversaryPopup />
       <Header />
       <Hero />
+      <AnniversaryGroup />
       <ProblemObjective />
       <Curriculum />
       <SkillsAcquired />
