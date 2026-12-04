@@ -1,20 +1,39 @@
-import { ArrowRight } from 'lucide-react';
+import groupArtwork from '../assets/grupo-aniversario-mba-sem-brilho.png';
+import { MessageCircle, VolumeX, CalendarDays, Clock3, Sparkles, ArrowRight } from 'lucide-react';
+
+const steps = [
+  { icon: MessageCircle, text: 'Ao clicar no botão, você será direcionado ao grupo da Turma Comemorativa de 3 anos do MBA em Inteligência de Dados Ambientais no WhatsApp.' },
+  { icon: VolumeX, text: 'O grupo será silencioso: somente a equipe Ambiental Pro enviará mensagens com as informações da ação.' },
+  { icon: CalendarDays, text: 'As informações sobre a turma comemorativa começam a ser enviadas no grupo a partir do dia 07/12.' },
+  { icon: Clock3, text: 'A oferta de aniversário será revelada no grupo no dia 10/12, às 9h da manhã (horário de Brasília).' },
+  { icon: Sparkles, text: 'Somente quem estiver no grupo terá acesso à oferta comemorativa dos 3 anos do MBA.' },
+];
 
 export default function AnniversaryGroup() {
   return (
     <section id="grupo-aniversario" className="anniversary-group">
-      <div className="anniversary-group-panel">
-        <div className="anniversary-group-copy">
-          <p className="anniversary-group-label">Uma comemoração. Uma oferta especial.</p>
-          <h2>A próxima etapa<br />acontece no grupo.</h2>
-          <p>Estamos celebrando 3 anos do MBA em Inteligência de Dados Ambientais. E é no grupo da ação que você vai conhecer a oferta de aniversário.</p>
-          <p>Ao entrar, você receberá os detalhes da oferta e as condições para participar.</p>
+      <div className="anniversary-group-layout">
+        <div className="anniversary-group-art">
+          <img
+            src={groupArtwork}
+            alt="Grupo da Turma Comemorativa de 3 anos do MBA IDA: informações a partir de 7 de dezembro e oferta em 10 de dezembro, às 9h."
+            loading="lazy"
+            width="1309"
+            height="1202"
+          />
         </div>
-        <div className="anniversary-group-invite">
-          <h3>Faça parte dessa comemoração</h3>
-          <p>Seu próximo passo é entrar no grupo e acompanhar a apresentação da oferta.</p>
+        <div className="anniversary-group-details">
+          <h2>Como vai funcionar</h2>
+          <ul>
+            {steps.map(({ icon: Icon, text }) => (
+              <li key={text}>
+                <Icon size={21} aria-hidden="true" />
+                <p>{text}</p>
+              </li>
+            ))}
+          </ul>
           <button type="button" className="bg-brand-gradient anniversary-group-button" aria-disabled="true">
-            Entrar no grupo <ArrowRight size={19} aria-hidden="true" />
+            Participar dos 3 anos do MBA <ArrowRight size={19} aria-hidden="true" />
           </button>
         </div>
       </div>
