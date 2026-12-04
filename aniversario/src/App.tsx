@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import AnniversaryPopup from './components/AnniversaryPopup'
 import EntranceConfetti from './components/EntranceConfetti'
 import Header from './components/Header'
@@ -14,17 +13,15 @@ import Testimonials from './components/Testimonials'
 import FAQ from './components/FAQ'
 import CallToAction from './components/CallToAction'
 import StickyCTA from './components/StickyCTA'
-import LeadModal from './components/LeadModal'
 
 function App() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
     <main className="w-full min-h-screen bg-[var(--color-brand-dark)] text-[var(--color-brand-light)] font-secondary selection:bg-[var(--color-brand-primary)] selection:text-[var(--color-brand-dark)]">
       <EntranceConfetti />
       <AnniversaryPopup />
       <Header />
-      <Hero onOpenModal={() => setIsModalOpen(true)} />
+      <Hero />
       <ProblemObjective />
       <Curriculum />
       <SkillsAcquired />
@@ -35,14 +32,10 @@ function App() {
       <Testimonials />
       <FAQ />
       
-      <CallToAction onOpenModal={() => setIsModalOpen(true)} />
+      <CallToAction />
       
-      <StickyCTA onOpenModal={() => setIsModalOpen(true)} />
+      <StickyCTA />
 
-      <LeadModal 
-        isOpen={isModalOpen} 
-        onClose={() => setIsModalOpen(false)} 
-      />
       
       <footer className="bg-black/60 border-t border-white/5 py-10 text-center text-[var(--color-brand-light)]/40 text-sm">
         <div className="flex justify-center mb-6">

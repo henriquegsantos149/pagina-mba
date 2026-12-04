@@ -2,11 +2,8 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
 
-interface StickyCTAProps {
-  onOpenModal: () => void;
-}
 
-export default function StickyCTA({ onOpenModal }: StickyCTAProps) {
+export default function StickyCTA() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -30,7 +27,7 @@ export default function StickyCTA({ onOpenModal }: StickyCTAProps) {
       {isVisible && (
         <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3 pointer-events-none">
           <motion.button
-            onClick={onOpenModal}
+            
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}

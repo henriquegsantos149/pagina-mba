@@ -1,11 +1,8 @@
 import { motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 
-interface HeroProps {
-  onOpenModal: () => void;
-}
 
-export default function Hero({ onOpenModal }: HeroProps) {
+export default function Hero() {
   return (
     <section className="anniversary-hero relative min-h-screen flex items-center justify-center overflow-hidden bg-black/20">
       <div className="anniversary-confetti" aria-hidden="true">
@@ -87,7 +84,7 @@ export default function Hero({ onOpenModal }: HeroProps) {
           transition={{ duration: 0.6, delay: 0.6 }}
         >
           <button 
-            onClick={onOpenModal}
+            
             aria-label="Inscreva-se agora no MBA em Inteligência de Dados Ambientais" 
             className="shape-leaf group relative inline-flex items-center justify-center gap-3 px-10 py-5 bg-brand-gradient text-[var(--color-brand-dark)] font-bold text-lg overflow-hidden transition-all hover:scale-105 active:scale-95 shadow-[0_0_20px_var(--color-brand-primary)]/30 hover:shadow-[0_0_30px_var(--color-brand-primary)]/50 cursor-pointer"
           >

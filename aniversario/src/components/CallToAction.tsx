@@ -1,11 +1,8 @@
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
-interface CallToActionProps {
-  onOpenModal: () => void;
-}
 
-export default function CallToAction({ onOpenModal }: CallToActionProps) {
+export default function CallToAction() {
   return (
     <section id="inscreva-se" className="py-16 md:py-24 relative overflow-hidden bg-[var(--color-brand-dark)]">
       
@@ -37,7 +34,7 @@ export default function CallToAction({ onOpenModal }: CallToActionProps) {
           
           <div className="relative z-10 space-y-4 sm:space-y-0 sm:flex sm:justify-center sm:gap-6">
             <button 
-              onClick={onOpenModal}
+              
               aria-label="Inscreva-se agora no MBA em Inteligência de Dados Ambientais"
               className="shape-leaf group relative inline-flex items-center justify-center gap-3 px-10 py-5 bg-brand-gradient text-[var(--color-brand-dark)] font-bold text-lg overflow-hidden transition-transform hover:scale-105 active:scale-95 w-full sm:w-auto shadow-[0_0_30px_rgba(111,176,58,0.4)] cursor-pointer"
             >
