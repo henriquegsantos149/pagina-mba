@@ -8,17 +8,17 @@ export default defineConfig({
     react(),
     tailwindcss(),
     {
-      name: 'local-anniversary-page',
+      name: 'local-campaign-pages',
       configureServer(server) {
         server.middlewares.use((req, res, next) => {
           const [pathname, query] = (req.url ?? '').split('?')
-          if (/^(?:\/mba-ida)?\/aniversario$/.test(pathname)) {
+          if (/^(?:\/mba-ida)?\/(?:aniversario|matricula)$/.test(pathname)) {
             res.writeHead(302, { Location: `${pathname}/${query ? `?${query}` : ''}` })
             res.end()
             return
           }
-          if (/^(?:\/mba-ida)?\/aniversario\/$/.test(pathname)) {
-            req.url = `${pathname.startsWith('/mba-ida/') ? '/mba-ida' : ''}/aniversario/index.html${query ? `?${query}` : ''}`
+          if (/^(?:\/mba-ida)?\/(?:aniversario|matricula)\/$/.test(pathname)) {
+            req.url = `${pathname}index.html${query ? `?${query}` : ''}`
           }
           next()
         })

@@ -1,6 +1,15 @@
 @import "tailwindcss";
 
 @theme {
+  --text-lg: 1.0625rem;
+  --text-xl: 1.125rem;
+  --text-2xl: 1.25rem;
+  --text-3xl: 1.5rem;
+  --text-4xl: 1.875rem;
+  --text-5xl: 2.25rem;
+  --text-6xl: 3rem;
+  --text-7xl: 3.5rem;
+
   --color-brand-dark: #090d0e;
   --color-brand-light: #F2F2F2;
   --color-brand-primary: #0FA60A;

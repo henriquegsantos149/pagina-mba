@@ -56,7 +56,7 @@ export default function Hero({ onOpenModal }: HeroProps) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-4xl sm:text-6xl md:text-7xl lg:text-[5rem] font-bold tracking-tight mb-8 max-w-6xl uppercase leading-[1.1] font-primary"
+          className="text-4xl sm:text-6xl md:text-7xl lg:text-[3.75rem] font-bold tracking-tight mb-8 max-w-6xl uppercase leading-[1.1] font-primary"
         >
           MBA em <br className="md:block" />
           <span className="inline-block bg-brand-gradient text-[var(--color-brand-dark)] px-4 py-2 md:px-6 md:py-2 mt-4 mb-2 shape-leaf transform -skew-x-6">
@@ -70,7 +70,7 @@ export default function Hero({ onOpenModal }: HeroProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="text-lg md:text-xl text-[var(--color-brand-light)]/70 mb-10 max-w-3xl leading-relaxed font-secondary"
+          className="text-base md:text-lg text-[var(--color-brand-light)]/70 mb-10 max-w-3xl leading-relaxed font-secondary"
         >
           Pós-Graduação que desenvolve habilidades práticas, técnicas e gerenciais em tecnologias inovadoras na área ambiental, com uma abordagem abrangente e atualizada sobre gestão, análise e visualização de dados.
         </motion.p>

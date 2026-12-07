@@ -1,0 +1,36 @@
+:root { color-scheme: dark; font-family: 'Montserrat', sans-serif; color: #faf7ef; background: #0d1512; --party: linear-gradient(110deg,#b895ff,#5bbdf7,#20d8cc,#ffe02a,#ff9b35,#ff72ba); }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 50% 10%,#234b2f55,transparent 55%); }
+body::before { content: ''; display: block; height: 4px; background: var(--party); }
+header { padding: 32px 24px 26px; text-align: center; }
+header img { width: 155px; height: auto; object-fit: contain; }
+main { max-width: 1000px; padding: 0 28px; margin: auto; text-align: center; position: relative; }
+h1 { font-family: 'Outfit',sans-serif; font-size: clamp(28px,4vw,43px); line-height: 1.15; font-weight: 700; letter-spacing: -.025em; margin: 0 auto 18px; text-wrap: balance; }
+p { text-wrap: pretty; }
+.intro { font-size: 15px; line-height: 1.7; color: #cad4cc; max-width: 610px; margin: 0 auto 30px; }
+.video-frame { padding: 2px; border-radius: 18px; background: var(--party); box-shadow: 0 20px 60px #0005; }
+.video-container { aspect-ratio: 2 / 1; background: #08110e; border-radius: 16px; overflow: hidden; }
+.video-container iframe, .video-container video { display: block; width: 100%; height: 100%; border: 0; }
+.video-placeholder { height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 18px; background: radial-gradient(ellipse at 50% 90%,#224a2f66,transparent 70%); padding: 24px; }
+.anniversary-number { font-family: 'Outfit',sans-serif; font-size: clamp(58px,9vw,108px); color: #a4dc87; line-height: .9; font-weight: 600; }
+.anniversary-number span { display: block; font-size: 16px; margin-top: 12px; letter-spacing: .04em; }
+.video-placeholder p { font-family: 'Outfit',sans-serif; font-size: 19px; margin: 0; line-height: 1.7; }
+.video-placeholder p span { color: #a8baae; font-family: 'Montserrat',sans-serif; font-size: 13px; }
+.enrollment { margin: 28px auto 0; }
+.enrollment-button { display: inline-flex; gap: 20px; align-items: center; justify-content: center; padding: 17px 30px; background: var(--party); color: #10251b; font-size: 15px; font-weight: 700; text-decoration: none; border: 1px solid #ffffff40; border-radius: 18px 0 18px 0; text-wrap: balance; }
+.enrollment-button[href] { cursor: pointer; transition: transform .2s; }
+.enrollment-button[href]:hover { transform: translateY(-2px); }
+.enrollment-button[aria-disabled="true"] { cursor: default; }
+a:focus-visible { outline: 3px solid #a4dc87; outline-offset: 6px; }
+footer { padding: 36px 24px 24px; font-size: 11px; line-height: 1.7; text-align: center; color: #a2b0a7; text-wrap: balance; }
+.celebration { position: absolute; inset: 0; overflow: hidden; pointer-events: none; height: 650px; }
+.celebration i { position: absolute; width: 6px; height: 12px; left: 4%; top: 24%; background: #f64dc5; opacity: .45; transform: rotate(25deg); }
+.celebration i:nth-child(2) { left: 93%; top: 15%; background: #43a9f0; border-radius: 50%; width: 10px; height: 10px; }
+.celebration i:nth-child(3) { left: 8%; top: 65%; background: #ffdc22; }
+.celebration i:nth-child(4) { left: 96%; top: 70%; background: #00cdbb; transform: rotate(-30deg); }
+.celebration i:nth-child(5) { left: 17%; top: 8%; background: #9356f2; border-radius: 50%; }
+.celebration i:nth-child(6) { left: 84%; top: 40%; background: #ff8a25; }
+.celebration i:nth-child(7) { left: 2%; top: 42%; background: #8ed85a; border-radius: 50%; }
+.celebration i:nth-child(8) { left: 88%; top: 6%; background: #f43d58; }
+@media (max-width:600px) { header { padding: 28px 20px 26px; } header img { width: 135px; } main { padding: 0 16px; } .intro { font-size: 14px; margin-bottom: 24px; } .enrollment-button { width: 100%; font-size: 14px; padding: 16px 20px; } .video-placeholder { gap: 12px; padding: 12px; } .video-placeholder p { font-size: 15px; } .anniversary-number { font-size: 48px; } .anniversary-number span { font-size: 12px; margin-top: 8px; } .video-placeholder p span { font-size: 11px; } }
+@media (prefers-reduced-motion:reduce) { * { transition: none !important; } }
