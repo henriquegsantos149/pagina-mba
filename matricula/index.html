@@ -18,6 +18,7 @@
   <header><img src="./assets/logo-ambientalpro.webp" alt="Ambiental Pro" width="180" height="52" /></header>
   <main>
     <section class="vsl-hero" aria-label="Apresentação da turma comemorativa">
+    <div class="vsl-hero-content">
     <h1>3 anos de MBA.<br />Seu próximo capítulo começa aqui.</h1>
     <p class="intro">Conheça a turma comemorativa do MBA em Inteligência de Dados Ambientais.</p>
     <div class="video-frame">
@@ -27,6 +28,12 @@
           <p>Uma história para celebrar.<br /><span>O vídeo estará disponível em breve.</span></p>
         </div>
       </div>
+    </div>
+    <ul class="hero-highlights" aria-label="Informações do MBA">
+      <li>100% EAD</li>
+      <li>12 meses</li>
+      <li>400 horas</li>
+    </ul>
     </div>
     <div class="enrollment">
       <a id="enrollment-button" class="enrollment-button" role="link" aria-disabled="true">Quero fazer minha matrícula <span aria-hidden="true">↗</span></a>
@@ -56,13 +63,18 @@
     </section>
     <section class="faculty-section" aria-labelledby="faculty-title">
       <div class="section-heading"><h2 id="faculty-title">Experiência de mercado.<br />Conhecimento em sala.</h2><p>Conheça os professores que conectam a formação acadêmica à prática profissional.</p></div>
-      <ul class="faculty-list">
+      <ul class="faculty-list" id="faculty-carousel" aria-label="Professores do MBA">
 <li><div class="faculty-photo"><img src="./assets/faculty/henrique.webp" alt="Henrique Gonzalez" loading="lazy" width="240" height="260" /></div><h3>Henrique Gonzalez</h3><p>Engenheiro Ambiental (UFRJ)</p></li>
 <li><div class="faculty-photo"><img src="./assets/faculty/marlon.webp" alt="Marlon Fernandes de Souza" loading="lazy" width="240" height="260" /></div><h3>Marlon Fernandes de Souza</h3><p>Doutor em Engenharia Agrícola (Unicamp)</p></li>
 <li><div class="faculty-photo"><img src="./assets/faculty/lucas.webp" alt="Lucas Baldoni" loading="lazy" width="240" height="260" /></div><h3>Lucas Baldoni</h3><p>Doutor em Análise Ambiental (Unicamp)</p></li>
 <li><div class="faculty-photo"><img src="./assets/faculty/vitor.webp" alt="Vitor do Sacramento" loading="lazy" width="240" height="260" /></div><h3>Vitor do Sacramento</h3><p>Geólogo (UNB) e MBA em Bancos de Dados</p></li>
 <li><div class="faculty-photo"><img src="./assets/faculty/vitor-amorim.webp" alt="Vitor Amorim" loading="lazy" width="240" height="260" /></div><h3>Vitor Amorim</h3><p>Especialista em Sustentabilidade</p></li>
       </ul>
+      <div class="faculty-navigation" aria-label="Navegação dos professores">
+        <button type="button" id="faculty-prev" aria-label="Professor anterior" aria-controls="faculty-carousel">←</button>
+        <span id="faculty-position" aria-live="polite" aria-atomic="true">1 de 5</span>
+        <button type="button" id="faculty-next" aria-label="Próximo professor" aria-controls="faculty-carousel">→</button>
+      </div>
     </section>
     <section class="closing-offer" aria-labelledby="final-title">
       <div><h2 id="final-title">Seu próximo capítulo<br />começa nesta turma.</h2><p>MBA em Inteligência de Dados Ambientais · Edição de aniversário</p></div>
@@ -98,6 +110,7 @@
       </dl>
     </section>
   </main>
+  <a id="floating-enrollment" data-checkout class="enrollment-button floating-enrollment" role="link" aria-disabled="true" hidden>Fazer minha matrícula <span aria-hidden="true">↗</span></a>
   <footer>© <span id="year">2026</span> Ambiental Pro · MBA em Inteligência de Dados Ambientais.</footer>
   <script type="module" src="./main.js"></script>
 </body>

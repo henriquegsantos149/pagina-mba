@@ -30,3 +30,55 @@ if (checkoutUrl) {
     });
   }
 }
+
+const hero = document.querySelector('.vsl-hero');
+const floatingButton = document.getElementById('floating-enrollment');
+if (hero && floatingButton) {
+  const observer = new IntersectionObserver(([entry]) => {
+    floatingButton.hidden = entry.boundingClientRect.bottom > 0 || !floatingButton.hasAttribute('href');
+  }, { threshold: 0 });
+  observer.observe(hero);
+}
+
+// Desconta a altura real do cabeçalho sem afastar o botão do vídeo.
+const pageHeader = document.querySelector('body > header');
+if (pageHeader) {
+  const updateHeaderHeight = () => {
+    document.documentElement.style.setProperty('--vsl-header-height', `${pageHeader.getBoundingClientRect().height}px`);
+  };
+  updateHeaderHeight();
+  new ResizeObserver(updateHeaderHeight).observe(pageHeader);
+}
+
+const facultyCarousel = document.getElementById('faculty-carousel');
+if (facultyCarousel) {
+  const cards = [...facultyCarousel.children];
+  const previous = document.getElementById('faculty-prev');
+  const next = document.getElementById('faculty-next');
+  const position = document.getElementById('faculty-position');
+  const mobile = window.matchMedia('(max-width:600px)');
+  const currentCard = () => {
+    const start = cards[0].offsetLeft;
+    return cards.reduce((closest, card, index) =>
+      Math.abs(card.offsetLeft - start - facultyCarousel.scrollLeft) <
+      Math.abs(cards[closest].offsetLeft - start - facultyCarousel.scrollLeft) ? index : closest, 0);
+  };
+  const update = () => {
+    const index = currentCard();
+    position.textContent = `${index + 1} de ${cards.length}`;
+    previous.disabled = index === 0;
+    next.disabled = index === cards.length - 1;
+  };
+  const move = (direction) => {
+    const index = Math.max(0, Math.min(cards.length - 1, currentCard() + direction));
+    facultyCarousel.scrollTo({
+      left: cards[index].offsetLeft - cards[0].offsetLeft,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
+  };
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  facultyCarousel.addEventListener('scroll', update, { passive: true });
+  mobile.addEventListener('change', update);
+  update();
+}
