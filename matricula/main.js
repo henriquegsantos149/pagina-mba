@@ -24,8 +24,9 @@ if (videoUrl) {
 if (checkoutUrl) {
   const url = new URL(checkoutUrl, window.location.href);
   if (['https:', 'http:'].includes(url.protocol)) {
-    const button = document.getElementById('enrollment-button');
-    button.href = url.href;
-    button.removeAttribute('aria-disabled');
+    document.querySelectorAll('#enrollment-button, [data-checkout]').forEach((button) => {
+      button.href = url.href;
+      button.removeAttribute('aria-disabled');
+    });
   }
 }
