@@ -82,3 +82,38 @@ if (facultyCarousel) {
   mobile.addEventListener('change', update);
   update();
 }
+
+// Prazo fixo no fuso de Brasília, sem reiniciar a contagem a cada visita.
+const bonusDeadline = Date.parse('2026-12-10T23:59:00-03:00');
+const bonusBanner = document.getElementById('bonus-banner');
+const bonusCountdown = document.getElementById('bonus-countdown');
+if (bonusBanner && bonusCountdown) {
+  let countdownInterval;
+  const updateCountdown = () => {
+    const remaining = Math.max(0, Math.floor((bonusDeadline - Date.now()) / 1000));
+    if (remaining === 0) {
+      bonusCountdown.removeAttribute('role');
+      bonusCountdown.removeAttribute('aria-label');
+      bonusCountdown.textContent = 'Prazo encerrado';
+      bonusBanner.classList.add('bonus-ended');
+      window.clearInterval(countdownInterval);
+      return;
+    }
+    const values = {
+      days: Math.floor(remaining / 86400),
+      hours: Math.floor(remaining / 3600) % 24,
+      minutes: Math.floor(remaining / 60) % 60,
+      seconds: remaining % 60,
+    };
+    Object.entries(values).forEach(([unit, value]) => {
+      bonusCountdown.querySelector(`[data-countdown="${unit}"]`).textContent = String(value).padStart(2, '0');
+    });
+  };
+  countdownInterval = window.setInterval(updateCountdown, 1000);
+  updateCountdown();
+  const updateBannerHeight = () => {
+    document.documentElement.style.setProperty('--bonus-banner-height', `${bonusBanner.getBoundingClientRect().height}px`);
+  };
+  updateBannerHeight();
+  new ResizeObserver(updateBannerHeight).observe(bonusBanner);
+}
