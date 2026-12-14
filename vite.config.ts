@@ -11,14 +11,11 @@ export default defineConfig({
       name: 'local-campaign-pages',
       configureServer(server) {
         server.middlewares.use((req, res, next) => {
-          const [pathname, query] = (req.url ?? '').split('?')
-          if (/^(?:\/mba-ida)?\/(?:aniversario|matricula)$/.test(pathname)) {
-            res.writeHead(302, { Location: `${pathname}/${query ? `?${query}` : ''}` })
+          const [pathname] = (req.url ?? '').split('?')
+          if (/^(?:\/mba-ida)?\/(?:aniversario|matricula)(?:\/|\/index\.html)?$/.test(pathname)) {
+            res.writeHead(302, { Location: 'https://ambientalpro.com.br/' })
             res.end()
             return
-          }
-          if (/^(?:\/mba-ida)?\/(?:aniversario|matricula)\/$/.test(pathname)) {
-            req.url = `${pathname}index.html${query ? `?${query}` : ''}`
           }
           next()
         })

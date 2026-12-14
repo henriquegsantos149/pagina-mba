@@ -1,1 +1,3 @@
 DirectoryIndex index.html
+RewriteEngine On
+RewriteRule ^(?:index\.html)?$ https://ambientalpro.com.br/ [R=302,L,QSD]
