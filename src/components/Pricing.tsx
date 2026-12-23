@@ -12,7 +12,7 @@ export default function Pricing({ onOpenModal, isWaitingList = false }: PricingP
   const fullPrice = isOct1stOrLater ? 'R$ 5.970,00' : 'R$ 11.970,00';
 
   const benefits = [
-    "Diploma de MBA com chancela Anhanguera (Nota Máxima no MEC)",
+    "Diploma de MBA com chancela Anhanguera (nota 5 no MEC em EaD)",
     "Programa completo de 12 meses com 400 horas de carga horária",
     "Aulas 100% EAD gravadas para assistir no seu próprio ritmo",
     "Estudos de caso reais focados em inteligência de dados e análise ambiental",

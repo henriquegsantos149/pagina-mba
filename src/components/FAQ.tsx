@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Plus, Minus } from 'lucide-react';
 import { useState } from 'react';
 
@@ -9,7 +9,7 @@ const faqs = [
   },
   {
     question: "O certificado é reconhecido pelo MEC?",
-    answer: "Sim, o MBA é ofertado em conjunto com a Universidade Anhanguera, que é devidamente credenciada pelo Ministério da Educação (MEC). Com o cumprimento das obrigações e horas, você receberá um diploma reconhecido nacionalmente com o título de Especialista."
+    answer: "Sim, o certificado é válido em todo o país. Ele é emitido pelo Centro Universitário Anhanguera Pitágoras Unopar de Niterói, instituição credenciada pelo MEC e com nota 5 em educação a distância (CI-EaD, 2019). Como toda pós-graduação lato sensu, o MBA não passa por reconhecimento individual: o que o MEC avalia é a instituição que certifica."
   },
   {
     question: "Como funcionam as provas e avaliações?",
@@ -53,6 +53,7 @@ export default function FAQ() {
                 className={`shape-leaf bg-white border transition-all duration-300 ${isOpen ? 'border-[var(--color-brand-secondary)]/40 shadow-md shadow-slate-200/50' : 'border-slate-200/80 hover:border-[var(--color-brand-accent)]/30 shadow-sm'}`}
               >
                 <button 
+                  aria-expanded={isOpen}
                   onClick={() => setOpenIndex(isOpen ? null : index)}
                   className="w-full px-6 py-5 flex items-center justify-between text-left group gap-4 cursor-pointer"
                 >
@@ -68,24 +69,17 @@ export default function FAQ() {
                   </div>
                 </button>
                 
-                <AnimatePresence>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: "easeInOut" }}
-                      className="overflow-hidden"
-                    >
-                      <div className="px-6 pb-6 pt-0">
-                        <div className="h-px w-full bg-slate-200 mb-4"></div>
-                        <p className="text-[var(--color-brand-dark)]/85 font-secondary leading-relaxed">
-                          {faq.answer}
-                        </p>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {/* Always rendered: crawlers and AI bots read the answer without a click */}
+                <div className={`grid transition-all duration-300 ease-in-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
+                  <div className="overflow-hidden">
+                  <div className="px-6 pb-6 pt-0">
+                    <div className="h-px w-full bg-slate-200 mb-4"></div>
+                    <p className="text-[var(--color-brand-dark)]/85 font-secondary leading-relaxed">
+                      {faq.answer}
+                    </p>
+                  </div>
+                  </div>
+                </div>
               </motion.div>
             );
           })}
